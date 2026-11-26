@@ -1,0 +1,11 @@
+{
+"rules": [
+{
+"primary-output": "CMakeFiles\\smart_vector.dir\\src\\smart_vector.cpp.obj",
+"requires": [
+]
+}
+],
+"version": 0,
+"revision": 0
+}
