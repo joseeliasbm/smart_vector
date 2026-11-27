@@ -16,3 +16,9 @@
 473	531	8175144652544876	CMakeFiles/smart_vector.dir/tests/main.cpp.obj.modmap	333d3039dbf666ff
 536	1315	8175144653175951	CMakeFiles/smart_vector.dir/tests/main.cpp.obj	8cbab65b6e74a401
 1316	1526	8175144660983270	smart_vector.exe	2480f7903683a37c
+4	227	8175193053035453	CMakeFiles/smart_vector.dir/tests/main.cpp.obj.ddi	43484a4bbcf73530
+228	265	8175193055272193	CMakeFiles/smart_vector.dir/CXX.dd	333d3039dbf666ff
+228	265	8175193055272193	CMakeFiles/smart_vector.dir/CXXModules.json	333d3039dbf666ff
+228	265	8175193055272193	CMakeFiles/smart_vector.dir/tests/main.cpp.obj.modmap	333d3039dbf666ff
+266	1021	8175193055652206	CMakeFiles/smart_vector.dir/tests/main.cpp.obj	8cbab65b6e74a401
+1021	1129	8175193063199752	smart_vector.exe	2480f7903683a37c

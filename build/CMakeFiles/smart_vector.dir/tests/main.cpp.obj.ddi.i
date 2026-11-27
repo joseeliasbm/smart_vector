@@ -93194,7 +93194,7 @@ class smart_vector{
         smart_vector() = default;
         smart_vector(std::initializer_list<T> values) : data_(values) {}
 
-        [[nodiscard("[smart_vector] Call to .size() discarded.")]] std::size_t size() const{
+        [[nodiscard("[smart_vector] Call to .size() is being discarded.")]] std::size_t size() const{
             return data_.size();
         }
 
@@ -93204,10 +93204,44 @@ class smart_vector{
 
         void insert(std::size_t index, T value){
             if(index > data_.size()){
-                throw std::out_of_range("[smart_vector] Invalid index parameter.");
+                throw std::out_of_range("[smart_vector] The given index is invalid.");
             }
             data_.insert(data_.begin() + index, std::move(value));
         }
+
+        T pop(std::optional<std::size_t> index = std::nullopt) const{
+
+            if(data_.empty()){
+                throw std::out_of_range("[smart_vector] The smart_vector is empty.");
+            }
+            if(*index >= data_.size()){
+                throw std::out_of_range("[smart_vector] The given index is invalid.");
+            }
+
+
+            T value;
+            if(index){
+
+                value = data_.at(*index);
+                data_.erase(data_.begin() + index);
+            } else{
+
+                value = data_.back();
+                data_.pop_back();
+            }
+
+            return value;
+        }
+
+        [[nodiscard("[smart_vector] Call to .empty() is being discarded.")]] bool empty() const{
+            return data_.empty();
+        }
+
+        void clear(){
+            data_.clear();
+        }
+
+
 };
 # 2 "C:/Users/josee/Escuela_CETI/GitHub/smart_vector/tests/main.cpp" 2
 
