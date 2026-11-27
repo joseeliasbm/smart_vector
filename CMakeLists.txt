@@ -7,7 +7,6 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable( smart_vector
     tests/main.cpp
-    src/smart_vector.cpp
 )
 
 target_include_directories(smart_vector PUBLIC include)
