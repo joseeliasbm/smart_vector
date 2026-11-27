@@ -1,3 +1,0 @@
-ninja_dyndep_version = 1.0
-build CMakeFiles/smart_vector.dir/tests/main.cpp.obj: dyndep
-

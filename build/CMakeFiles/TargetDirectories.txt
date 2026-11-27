@@ -1,3 +1,0 @@
-C:/Users/josee/Escuela_CETI/GitHub/smart_vector/build/CMakeFiles/smart_vector.dir
-C:/Users/josee/Escuela_CETI/GitHub/smart_vector/build/CMakeFiles/edit_cache.dir
-C:/Users/josee/Escuela_CETI/GitHub/smart_vector/build/CMakeFiles/rebuild_cache.dir
