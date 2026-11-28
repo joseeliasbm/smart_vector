@@ -83,7 +83,7 @@ class smart_vector{
             data_.insert(data_.begin() + index, std::move(value));
         }
 
-        T pop(std::optional<std::size_t> index = std::nullop){
+        T pop(std::optional<std::size_t> index = std::nullopt){
             /*SECCIÓN PARA VALIDAR*/
             if(data_.empty()){ //Si el vector está vacío, es un error
                 throw std::out_of_range("[smart_vector] The smart_vector is empty.");
