@@ -10,19 +10,68 @@
 #include <concepts>
 #include <stdexcept>
 #include <cstddef>
+#include <iterator>
+#include <functional>
+
+template <typename T>
+//? Este concept excluye a cualquier caracter, booleano o sus variaciones. Solo admite a tipos numéricos compatibles con std::sort()
+concept sortable_numeric_type = 
+    (std::integral<T> || std::floating_point<T>) &&
+    !std::same_as<std::remove_cv_t<T>, bool> &&
+    !std::same_as<std::remove_cv_t<T>, char> &&
+    !std::same_as<std::remove_cv_t<T>, signed char> &&
+    !std::same_as<std::remove_cv_t<T>, unsigned char> &&
+    !std::same_as<std::remove_cv_t<T>, wchar_t> &&
+    !std::same_as<std::remove_cv_t<T>, char8_t> &&
+    !std::same_as<std::remove_cv_t<T>, char16_t> &&
+    !std::same_as<std::remove_cv_t<T>, char32_t> &&
+    std::totally_ordered<T> &&
+    std::movable<T>;
 
 template <typename T>
 class smart_vector{
     private:
         std::vector<T> data_;
     public:
+        //* SECCIÓN DE ALIAS NECESARIOS
+
+        using value_type = T;
+        using size_type = std::size_t;
+        using iterator = typename std::vector<T>::iterator;
+        using const_iterator = typename std::vector<T>::const_iterator;
+
+        //* SECCIÓN DE CONSTRUCTORES
+
         smart_vector() = default;
         smart_vector(std::initializer_list<T> values) : data_(values) {}
 
-        [[nodiscard("[smart_vector] Call to .size() is being discarded.")]] std::size_t size() const{ // [[nodiscard(...)]] asegura que si sellama, el compilador avise que (en caso de no usarse para nada) se está ignorando.
+        //* SECCIÓN DE MÉTODOS NECESARIOS PARA COMPATIBILIDAD
+        
+        //? Método .size()
+        [[nodiscard("[smart_vector] Call to .size() is being discarded.")]] 
+        std::size_t size() const noexcept{ // [[nodiscard(...)]] asegura que si sellama, el compilador avise que (en caso de no usarse para nada) se está ignorando.
             return data_.size();
         }
 
+        //? Método .is_empty()
+        [[nodiscard("[smart_vector] Call to .empty() is being discarded.")]] 
+        bool is_empty() const noexcept{
+            return data_.empty();
+        }
+
+        //? Método(s) .begin()
+        iterator begin() noexcept{ return data_.begin(); }
+        const_iterator begin() const noexcept{ return data_.begin(); }
+
+        //? Método(s) .end()
+        iterator end() noexcept{ return data_.end(); }
+        const_iterator end() const noexcept{ return data_.end(); }
+
+        //? Sobrecarga de operadores [] para acceso con índices
+        T& operator[](std::size_t index){ return data_[index]; }
+        T& operator[](std::size_t index) const{ return data_[index]; }
+
+        //* SECCIÓN DE MÉTODOS PROPIOS DE LA LIBRERÍA
         void push(T value){
             data_.push_back(std::move(value)); //Usamos std::move() porque nos asegura 0 o 1 copia + 1 o 2 movimientos. Básicamentes, más que mover datos, lo que hace es "decir" al compilador que ya no usaremosd la variable, y que si puede tomar su memoria, que lo haga para optimizar.
         }
@@ -58,13 +107,35 @@ class smart_vector{
             return value;
         }
 
-        [[nodiscard("[smart_vector] Call to .empty() is being discarded.")]] bool empty() const{
-            return data_.empty();
-        }
-
         void clear(){
             data_.clear();
         }
 
-        
+        void sort() requires sortable_numeric_type<T>{
+            std::ranges::sort(data_);
+        }
+
+        void reverse(){
+            std::ranges::reverse(data_);
+        }
+
+        [[nodiscard("[smart_vector] Call to .filter() is being discarded.")]] 
+        smart_vector<T> filter(std::predicate<const T&> auto pred) const{
+            smart_vector<T> result;
+            for(std::size_t i = 0; i < data_.size(); i++){
+                if(std::invoke(pred, data_[i])){
+                    result.push(data_[i]);
+                }
+            }
+            return result;
+        }
+
+        [[nodiscard("[smart_vector] Call to .search() is being discarded.")]] 
+        std::optional<std::size_t> search(T value) const{
+            auto it = std::ranges::find(data_, value);
+            if(it == data_.end()){
+                return std::nullopt;
+            }
+            return static_cast<std::size_t>(std::distance(data_.begin(), it));
+        }
 };
