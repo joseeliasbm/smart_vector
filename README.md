@@ -52,7 +52,7 @@ int main(){
 ```
 
 ## Requisitos de instalación
-El estándar usado de C++ es C++20/23, con recomendación en el 23. Como compilador, el probado es GCC, así que en caso de querer implementarse, seguir los pasos a continuación:
+El estándar usado de C++ es C++23. Como compilador, el probado es GCC, así que en caso de querer implementarse, seguir los pasos a continuación:
 1. Descargar el archivo "smart_vector.hpp"
 2. Agregarlo a tu proyecto ya sea en el directorio raíz o en uno como include/
 3. Si usas solo el archivo `smart_vector.hpp` y el .cpp de tu preferencia (main.cpp en este ejemplo), usa: 
