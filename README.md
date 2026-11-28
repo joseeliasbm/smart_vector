@@ -6,7 +6,7 @@ Este proyecto:
 - No reescribe `<vector>`.
 - No busca superar en rendimiento a la STL.
 - No busca replicar a Python u otros lenguajes de alto nivel.
-- Quiere que el uso de `<vector>` y `<algorithmn>` juntos sea más fácil.
+- Quiere que el uso de `<vector>` y `<algorithm>` juntos sea más fácil.
 - Quiere que el paso a C++ desde otros lenguajes sea más simple.
 - Prioriza la comodidad del programador antes que el rendimiento del programa (sin llegar a extremos)
 
@@ -66,7 +66,7 @@ cmake --build build
 ```
 
 ## Sobre la API
-| Método      | Parámetros                                        | Retorno                       | Reestriciones                             | Errores             | Acción                                                      |
+| Método      | Parámetros                                        | Retorno                       | Restricciones                             | Errores             | Acción                                                      |
 |-------------|---------------------------------------------------|-------------------------------|-------------------------------------------|---------------------|-------------------------------------------------------------|
 | .push()     | `T value`                                         | `void`                        | n/a                                       | n/a                 | Muta el vector original                                     |
 | .insert()   | `std::size_t index, T value`                      | `void`                        | n/a                                       | `std::out_of_range` | Muta el vector original                                     |
@@ -78,9 +78,9 @@ cmake --build build
 | .filter()   | `std::predicate<const T&> auto pred`              | `smart_vector<T>`             | `std::predicate<const T&>`                | n/a                 | Devuelve un nuevo smart_vector                              |
 | .begin()    | n/a                                               | `iterator` / `const_iterator` | n/a                                       | n/a                 | Habilita los bucles range-based y compatibilidad con la STL |
 | .end()      | n/a                                               | `iterator` / `const_iterator` | n/a                                       | n/a                 | Habilita los bucles range-based y compatibilidad con la STL |
-| .size()     | n/a                                               | `std::size_t`                 | n/a                                       | n/a                 | n/a                                                         |
-| .is_empty() | n/a                                               | `bool`                        | n/a                                       | n/a                 | n/a                                                         |
-| operator[]  | `std::size_t index`                               | `T&`                          | No hay índices negativos                  | `std::out_of_range` | Depende el uso que se le de                                 |
+| .size()     | n/a                                               | `std::size_t`                 | n/a                                       | n/a                 | Devuelve el tamaño del vector                               |
+| .is_empty() | n/a                                               | `bool`                        | n/a                                       | n/a                 | Devuelve `true`/`false` según el estado del vector          |
+| operator[]  | `std::size_t index`                               | `T&` / `const T&`             | n/a                                       | `std::out_of_range` | Lectura o modificación por índice                           |
 
 ## Limitaciones actuales y planes futuros
-Actualmente, dejé fuera de la versión v0.1 el tipo `<bool>` como vector debido a sus características peculiares propias de sí. Así mismo, deje fuera del método `.sort()` los tipos que no son de tipo `std::integral` o `std::floating_point`, incluyendo a `char` y todas sus versiones. A futuro quiero implemetar esos, para que sea una librería más completa.También quiero agregar compatibilidad directa con `std::cout`, para poder hacer `std::cout << mi_smart_vector;` en vez de usar for.
+Actualmente, dejé fuera de la versión v0.1 el tipo `<bool>` como vector debido a sus características peculiares propias de sí. Así mismo, dejé fuera del método `.sort()` los tipos que no son de tipo `std::integral` o `std::floating_point`, incluyendo a `char` y todas sus versiones. A futuro quiero implementar esos, para que sea una librería más completa. También quiero agregar compatibilidad directa con `std::cout`, para poder hacer `std::cout << mi_smart_vector;` en vez de usar for.
