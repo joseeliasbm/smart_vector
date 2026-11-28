@@ -1,7 +1,6 @@
 #pragma once
 
 #include <vector>
-#include <iostream>
 #include <utility>
 #include <algorithm>
 #include <ranges>
@@ -12,6 +11,7 @@
 #include <cstddef>
 #include <iterator>
 #include <functional>
+#include <type_traits>
 
 template <typename T>
 //? Este concept excluye a cualquier caracter, booleano o sus variaciones. Solo admite a tipos numéricos compatibles con std::sort()
@@ -30,6 +30,10 @@ concept sortable_numeric_type =
 
 template <typename T>
 class smart_vector{
+
+    //* AUN NO ACEPTAMOS <bool>
+    static_assert(!std::is_same_v<std::remove_cv_t<T>, bool>, "[smart_vector] The smart_vector doesn't handle <bool> yet.");
+
     private:
         std::vector<T> data_;
     public:
@@ -54,7 +58,7 @@ class smart_vector{
         }
 
         //? Método .is_empty()
-        [[nodiscard("[smart_vector] Call to .empty() is being discarded.")]] 
+        [[nodiscard("[smart_vector] Call to .is_empty() is being discarded.")]] 
         bool is_empty() const noexcept{
             return data_.empty();
         }
@@ -68,8 +72,18 @@ class smart_vector{
         const_iterator end() const noexcept{ return data_.end(); }
 
         //? Sobrecarga de operadores [] para acceso con índices
-        T& operator[](std::size_t index){ return data_[index]; }
-        T& operator[](std::size_t index) const{ return data_[index]; }
+        T& operator[](std::size_t index){ 
+            if(index >= data_.size()){
+                throw std::out_of_range("[smart_vector] Given index is invalid.");
+            }
+            return data_[index]; 
+        }
+        const T& operator[](std::size_t index) const{ 
+            if(index >= data_.size()){
+                throw std::out_of_range("[smart_vector] Given index is invalid.");
+            }
+            return data_.at(index); 
+        }
 
         //* SECCIÓN DE MÉTODOS PROPIOS DE LA LIBRERÍA
         void push(T value){
@@ -88,7 +102,7 @@ class smart_vector{
             if(data_.empty()){ //Si el vector está vacío, es un error
                 throw std::out_of_range("[smart_vector] The smart_vector is empty.");
             }
-            if(*index >= data_.size()){ //Si el índice es mayor, es un error también.
+            if(index.has_value() && *index >= data_.size()){ //Si el índice es mayor, es un error también.
                 throw std::out_of_range("[smart_vector] The given index is invalid.");
             }
 
@@ -97,7 +111,8 @@ class smart_vector{
             if(index){ //Lo que verifica esto no es un booleano como tal, sino que revisa si el std::optional tiene un valor dentro o no
                 //Entonces, si efectivamente hay un valor, accedemos y borramos.
                 value = data_.at(*index);
-                data_.erase(data_.begin() + index);
+                auto idx = static_cast<std::iter_difference_t<*index>;
+                data_.erase(data_.begin() + idx);
             } else{
                 //Si no, por defecto tomamos el último elemento y guardamos su valor.
                 value = data_.back();
@@ -107,7 +122,7 @@ class smart_vector{
             return value;
         }
 
-        void clear(){
+        void clear() noexcept{
             data_.clear();
         }
 
@@ -131,7 +146,7 @@ class smart_vector{
         }
 
         [[nodiscard("[smart_vector] Call to .search() is being discarded.")]] 
-        std::optional<std::size_t> search(T value) const{
+        std::optional<std::size_t> search(const T& value) const requires std::equality_comparable<T>{
             auto it = std::ranges::find(data_, value);
             if(it == data_.end()){
                 return std::nullopt;
